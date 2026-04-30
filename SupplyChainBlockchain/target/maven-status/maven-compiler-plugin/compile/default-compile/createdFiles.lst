@@ -1,0 +1,6 @@
+com\supplychain\repository\ProductEventRepository.class
+com\supplychain\SupplyChainApplication.class
+com\supplychain\model\ProductEvent.class
+com\supplychain\config\Web3jConfig.class
+com\supplychain\controller\TrackingController.class
+com\supplychain\service\BlockchainService.class

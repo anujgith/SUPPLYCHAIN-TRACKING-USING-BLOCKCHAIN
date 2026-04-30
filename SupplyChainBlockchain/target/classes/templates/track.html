@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tracking Timeline</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .timeline { border-left: 3px solid #0056b3; margin-left: 20px; padding-left: 20px; list-style-type: none; }
+        .timeline li { margin-bottom: 30px; position: relative; }
+        .timeline li::before { content: ''; position: absolute; left: -28px; top: 0; width: 14px; height: 14px; background-color: #0056b3; border-radius: 50%; }
+        .action { font-size: 1.2em; font-weight: bold; color: #0056b3; margin: 0; }
+        .actor { color: #555; margin: 5px 0; }
+        .timestamp { font-size: 0.9em; color: #888; margin-bottom: 10px; }
+        .etherscan-link { display: inline-block; padding: 6px 12px; background-color: #e9ecef; color: #333; text-decoration: none; border-radius: 4px; font-size: 0.9em; border: 1px solid #ccc; }
+        .etherscan-link:hover { background-color: #dde2e6; }
+        .empty-state { text-align: center; color: #888; padding: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/" style="text-decoration: none; color: #0056b3;">&larr; Back to Dashboard</a>
+    
+    <h1>Tracking: <span th:text="${productId}">Product</span></h1>
+
+    <div th:if="${#lists.isEmpty(history)}" class="empty-state">
+        <p>No blockchain records found for this Product ID.</p>
+    </div>
+
+    <ul class="timeline" th:unless="${#lists.isEmpty(history)}">
+        <li th:each="event : ${history}">
+            <p class="action" th:text="${event.action}">Action</p>
+            <p class="actor"><strong>Actor:</strong> <span th:text="${event.actor}">Actor Name</span></p>
+            <p class="timestamp"><strong>System Time:</strong> <span th:text="${#temporals.format(event.timestamp, 'dd-MM-yyyy HH:mm:ss')}">Time</span></p>
+            
+            <a class="etherscan-link" target="_blank" th:href="@{'https://sepolia.etherscan.io/tx/' + ${event.txHash}}">
+                🔗 Verify on Sepolia Etherscan
+            </a>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
